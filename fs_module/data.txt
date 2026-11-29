@@ -1,0 +1,10 @@
+write file function
+ new data
+ Adding Data using AppendFileSync
+ new data
+ Adding Data using AppendFileSync
+ new data
+ Adding Data using AppendFileSync
+ new data
+ adding new data using append.js
+ Adding Data using AppendFileSync
