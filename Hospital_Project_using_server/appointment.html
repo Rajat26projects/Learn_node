@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment | CarePlus Multi-Specialty Hospital</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #0d9488;
+      --dark: #0f172a;
+      --text: #334155;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Emergency Top Bar */
+    .emergency-bar {
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: var(--white);
+      padding: 9px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background-color: #fef08a;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(254, 240, 138, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(254, 240, 138, 0); }
+    }
+
+    /* Sticky Glass Navbar */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      background: var(--primary);
+      color: var(--white);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .logo span {
+      color: var(--dark);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2.5px;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--white);
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.4);
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: var(--white);
+      padding: 72px 24px;
+      text-align: center;
+    }
+
+    .page-banner h1 {
+      font-size: 2.7rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .page-banner p {
+      color: #e0f2fe;
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 1.08rem;
+    }
+
+    .breadcrumb {
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: #bae6fd;
+    }
+
+    .breadcrumb a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Booking Layout */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--white);
+      padding: 36px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .form-card h2 {
+      font-size: 1.65rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .form-subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 26px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--dark);
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .slots-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .slot-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slot-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .slot-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+
+    .submit-full {
+      width: 100%;
+      padding: 14px 24px;
+      margin-top: 8px;
+    }
+
+    /* Confirmation Box */
+    .confirmation-box {
+      display: none;
+      background: #f0fdfa;
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 24px;
+      margin-top: 24px;
+      color: var(--dark);
+    }
+
+    .confirmation-box.show {
+      display: block;
+    }
+
+    .confirmation-box h3 {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+    }
+
+    /* Sidebar Info Cards */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--white);
+      padding: 26px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .info-card h3 {
+      color: var(--dark);
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .info-card p, .info-card li {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .info-card ul {
+      list-style: none;
+    }
+
+    .info-card li {
+      padding: 7px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .info-card li:last-child {
+      border-bottom: none;
+    }
+
+    .urgent-card {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: var(--white);
+      border: none;
+    }
+
+    .urgent-card h3 {
+      color: #38bdf8;
+    }
+
+    .urgent-card p {
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .phone-highlight {
+      display: inline-block;
+      background: #dc2626;
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .phone-highlight:hover {
+      background: #b91c1c;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: #cbd5e1;
+      padding: 50px 24px 24px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      margin-bottom: 30px;
+    }
+
+    .footer-grid h4 {
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .footer-grid a {
+      color: #cbd5e1;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .footer-grid a:hover {
+      color: #38bdf8;
+      transform: translateX(4px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #1e293b;
+      padding-top: 18px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 900px) {
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .page-banner h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Emergency Bar -->
+  <div class="emergency-bar">
+    <span class="pulse-dot"></span>
+    24/7 Emergency & Ambulance Helpline: +91 731-255-0108 | Rapid Trauma & ICU Response
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <a href="/home" class="logo">
+        <span class="logo-icon">+</span>
+        Care<span>Plus</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/home">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/departments">Departments</a></li>
+        <li><a href="/doctors">Doctors</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+      <a href="/appointment" class="btn-primary">Book Appointment</a>
+    </nav>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <h1>Book an Appointment</h1>
+    <p>Choose your department, preferred specialist, and convenient time slot for a fast OPD visit.</p>
+    <div class="breadcrumb">
+      <a href="/home">Home</a> &nbsp;/&nbsp; Appointment
+    </div>
+  </section>
+
+  <!-- Appointment Form Section -->
+  <section class="section">
+    <div class="booking-grid">
+      <div class="form-card">
+        <h2>Patient Appointment Request</h2>
+        <p class="form-subtitle">Please fill out the details below. Our front desk will confirm your slot shortly.</p>
+
+        <form id="appointmentForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientName">Full Name *</label>
+              <input type="text" id="patientName" name="patientName" placeholder="e.g., Rahul Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 98260 XXXXX" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="department">Department *</label>
+              <select id="department" name="department" required>
+                <option value="">Select Department</option>
+                <option value="Cardiology">Cardiology</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Pediatrics">Pediatrics</option>
+                <option value="General Medicine">General Medicine</option>
+                <option value="Neurology">Neurology</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="doctor">Preferred Doctor</label>
+              <select id="doctor" name="doctor">
+                <option value="Any Available Specialist">Any Available Specialist</option>
+                <option value="Dr. Aarav Sharma (Cardiology)">Dr. Aarav Sharma (Cardiology)</option>
+                <option value="Dr. Priya Deshmukh (Pediatrics)">Dr. Priya Deshmukh (Pediatrics)</option>
+                <option value="Dr. Vikramaditya Joshi (Orthopedics)">Dr. Vikramaditya Joshi (Orthopedics)</option>
+                <option value="Dr. Neha Verma (General Medicine)">Dr. Neha Verma (General Medicine)</option>
+                <option value="Dr. Rohan Kulkarni (Neurology)">Dr. Rohan Kulkarni (Neurology)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="visitDate">Preferred Date *</label>
+              <input type="date" id="visitDate" name="visitDate" required />
+            </div>
+            <div class="form-group">
+              <label>Preferred Time Slot *</label>
+              <div class="slots-group" id="slotGroup">
+                <button type="button" class="slot-btn active" data-slot="Morning (9 AM – 12 PM)">Morning</button>
+                <button type="button" class="slot-btn" data-slot="Afternoon (12 PM – 4 PM)">Afternoon</button>
+                <button type="button" class="slot-btn" data-slot="Evening (4 PM – 8 PM)">Evening</button>
+              </div>
+              <input type="hidden" id="selectedSlot" name="timeSlot" value="Morning (9 AM – 12 PM)" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Symptoms or Reason for Visit (Optional)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Briefly describe symptoms, routine checkup, or previous reports..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary submit-full">Confirm Appointment Request</button>
+        </form>
+
+        <div class="confirmation-box" id="confirmationBox">
+          <h3>Appointment Request Received</h3>
+          <p id="confirmationDetails"></p>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="side-stack">
+        <div class="info-card">
+          <h3>Before Your Visit</h3>
+          <ul>
+            <li>Arrive 15 minutes early for registration.</li>
+            <li>Carry past prescriptions, lab reports, or scans.</li>
+            <li>Bring a valid ID and health insurance card if applicable.</li>
+            <li>Fasting lab tests are best scheduled before 10:00 AM.</li>
+          </ul>
+        </div>
+
+        <div class="info-card urgent-card">
+          <h3>Medical Emergency?</h3>
+          <p>For urgent chest pain, trauma, stroke, or breathing distress, do not wait for an OPD slot.</p>
+          <a href="tel:+917312550108" class="phone-highlight">Call 24/7 Emergency</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>CarePlus Multi-Specialty Hospital</h4>
+        <p style="font-size: 0.92rem;">14 AB Road, Vijay Nagar, Indore, MP 452010</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="/about">About Us</a>
+        <a href="/departments">Departments</a>
+        <a href="/doctors">Our Doctors</a>
+        <a href="/appointment">Book Appointment</a>
+      </div>
+      <div>
+        <h4>24/7 Helplines</h4>
+        <a href="tel:+917312550108">Emergency: +91 731-255-0108</a>
+        <a href="mailto:care@careplushospital.in">care@careplushospital.in</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 CarePlus Multi-Specialty Hospital. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    const slotButtons = document.querySelectorAll('.slot-btn');
+    const selectedSlotInput = document.getElementById('selectedSlot');
+    const form = document.getElementById('appointmentForm');
+    const confirmationBox = document.getElementById('confirmationBox');
+    const confirmationDetails = document.getElementById('confirmationDetails');
+
+    slotButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        slotButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSlotInput.value = btn.getAttribute('data-slot');
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('patientName').value.trim();
+      const dept = document.getElementById('department').value;
+      const doc = document.getElementById('doctor').value;
+      const date = document.getElementById('visitDate').value;
+      const slot = selectedSlotInput.value;
+
+      confirmationDetails.innerHTML = `
+        Thank you, <strong>${name}</strong>. Your request for <strong>${dept}</strong>
+        with <strong>${doc}</strong> on <strong>${date}</strong> (<strong>${slot}</strong>) has been noted.
+      `;
+      confirmationBox.classList.add('show');
+      confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+
+</body>
+</html>
