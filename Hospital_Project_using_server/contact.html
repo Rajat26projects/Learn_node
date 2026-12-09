@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | CarePlus Multi-Specialty Hospital</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #0d9488;
+      --dark: #0f172a;
+      --text: #334155;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Emergency Top Bar */
+    .emergency-bar {
+      background: linear-gradient(90deg, #b91c1c, #dc2626);
+      color: var(--white);
+      padding: 9px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background-color: #fef08a;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(254, 240, 138, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(254, 240, 138, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(254, 240, 138, 0); }
+    }
+
+    /* Sticky Glass Navbar */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .logo {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      background: var(--primary);
+      color: var(--white);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .logo span {
+      color: var(--dark);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2.5px;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: var(--white);
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.4);
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: var(--white);
+      padding: 72px 24px;
+      text-align: center;
+    }
+
+    .page-banner h1 {
+      font-size: 2.7rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .page-banner p {
+      color: #e0f2fe;
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 1.08rem;
+    }
+
+    .breadcrumb {
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: #bae6fd;
+    }
+
+    .breadcrumb a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Main Section */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    /* Quick Contact Cards */
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-bottom: 52px;
+    }
+
+    .c-card {
+      background: var(--white);
+      padding: 28px 24px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .c-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      box-shadow: 0 16px 32px rgba(2, 132, 199, 0.14);
+    }
+
+    .c-icon {
+      width: 46px;
+      height: 46px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+    }
+
+    .c-card h3 {
+      color: var(--dark);
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .c-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .c-card a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .c-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Split Form + Map Grid */
+    .contact-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .form-card {
+      background: var(--white);
+      padding: 36px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .form-card h2 {
+      font-size: 1.65rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .form-subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--dark);
+      margin-bottom: 7px;
+    }
+
+    input, select, textarea {
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+
+    .submit-full {
+      width: 100%;
+      padding: 14px 24px;
+      margin-top: 6px;
+    }
+
+    .msg-sent {
+      display: none;
+      background: #f0fdfa;
+      border: 1.5px solid var(--accent);
+      color: var(--dark);
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      font-size: 0.94rem;
+    }
+
+    .msg-sent.show {
+      display: block;
+    }
+
+    /* Map & Visiting Hours Panel */
+    .map-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .map-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      flex-grow: 1;
+      min-height: 290px;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      border: 0;
+      display: block;
+    }
+
+    .hours-card {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: var(--white);
+      padding: 26px;
+      border-radius: 16px;
+    }
+
+    .hours-card h3 {
+      color: #38bdf8;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .hours-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: #cbd5e1;
+      padding: 50px 24px 24px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      margin-bottom: 30px;
+    }
+
+    .footer-grid h4 {
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .footer-grid a {
+      color: #cbd5e1;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      transition: color 0.2s, transform 0.2s;
+    }
+
+    .footer-grid a:hover {
+      color: #38bdf8;
+      transform: translateX(4px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #1e293b;
+      padding-top: 18px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 900px) {
+      .contact-split {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .page-banner h1 {
+        font-size: 2.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Emergency Bar -->
+  <div class="emergency-bar">
+    <span class="pulse-dot"></span>
+    24/7 Emergency & Ambulance Helpline: +91 731-255-0108 | Rapid Trauma & ICU Response
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <a href="/home" class="logo">
+        <span class="logo-icon">+</span>
+        Care<span>Plus</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/home">Home</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/departments">Departments</a></li>
+        <li><a href="/doctors">Doctors</a></li>
+        <li><a href="/contact" class="active">Contact</a></li>
+      </ul>
+      <a href="/appointment" class="btn-primary">Book Appointment</a>
+    </nav>
+  </header>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <h1>Contact & Location</h1>
+    <p>Reach our 24/7 helpdesk, ambulance dispatch, or patient support team anytime.</p>
+    <div class="breadcrumb">
+      <a href="/home">Home</a>  /  Contact
+    </div>
+  </section>
+
+  <!-- Contact Details & Form -->
+  <section class="section">
+    <!-- Top Info Cards -->
+    <div class="contact-cards">
+      <div class="c-card">
+        <div class="c-icon">24/7</div>
+        <h3>Emergency & Ambulance</h3>
+        <p>Immediate trauma and cardiac ambulance dispatch across Indore.</p>
+        <a href="tel:+917312550108">+91 731-255-0108</a>
+      </div>
+
+      <div class="c-card">
+        <div class="c-icon">OPD</div>
+        <h3>Appointment & Helpdesk</h3>
+        <p>OPD enquiries, health checkup packages, and lab home collection.</p>
+        <a href="tel:+917312550199">+91 731-255-0199</a>
+      </div>
+
+      <div class="c-card">
+        <div class="c-icon">@</div>
+        <h3>Email & TPA Desk</h3>
+        <p>Medical records, cashless insurance queries, and feedback.</p>
+        <a href="mailto:care@careplushospital.in">care@careplushospital.in</a>
+      </div>
+
+      <div class="c-card">
+        <div class="c-icon">LOC</div>
+        <h3>Hospital Campus</h3>
+        <p>14 AB Road, Near Vijay Nagar Square, Indore, MP 452010</p>
+        <a href="#campusMap">View on Map ↓</a>
+      </div>
+    </div>
+
+    <!-- Form + Map Split -->
+    <div class="contact-split">
+      <div class="form-card">
+        <h2>Send Us a Message</h2>
+        <p class="form-subtitle">Have a question about treatments, insurance, or reports? Write to our support desk.</p>
+
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="senderName">Your Name *</label>
+              <input type="text" id="senderName" placeholder="Enter your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="senderPhone">Phone Number *</label>
+              <input type="tel" id="senderPhone" placeholder="+91 98260 XXXXX" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="senderEmail">Email Address</label>
+              <input type="email" id="senderEmail" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="topic">Inquiry Topic</label>
+              <select id="topic">
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Lab Reports & Diagnostics">Lab Reports & Diagnostics</option>
+                <option value="Cashless Insurance / TPA">Cashless Insurance / TPA</option>
+                <option value="Health Checkup Packages">Health Checkup Packages</option>
+                <option value="Feedback">Patient Feedback</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" rows="4" placeholder="How can our medical support team help you?" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary submit-full">Send Message</button>
+        </form>
+
+        <div class="msg-sent" id="msgSent"></div>
+      </div>
+
+      <!-- Map & Hours -->
+      <div class="map-panel" id="campusMap">
+        <div class="map-frame">
+          <iframe
+            title="CarePlus Hospital Indore Location"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=75.8750%2C22.7420%2C75.9050%2C22.7620&layer=mapnik&marker=22.7520%2C75.8900"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <div class="hours-card">
+          <h3>Hospital & Visiting Hours</h3>
+          <div class="hours-row">
+            <span>Emergency & Trauma</span>
+            <strong>24 Hours / 7 Days</strong>
+          </div>
+          <div class="hours-row">
+            <span>OPD Consultations</span>
+            <strong>9:00 AM – 8:00 PM</strong>
+          </div>
+          <div class="hours-row">
+            <span>ICU Patient Visiting</span>
+            <strong>11:00 AM – 12:00 PM & 5:00 PM – 6:00 PM</strong>
+          </div>
+          <div class="hours-row">
+            <span>In-House Pharmacy</span>
+            <strong>24 Hours / 7 Days</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>CarePlus Multi-Specialty Hospital</h4>
+        <p style="font-size: 0.92rem;">14 AB Road, Vijay Nagar, Indore, MP 452010</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="/about">About Us</a>
+        <a href="/departments">Departments</a>
+        <a href="/doctors">Our Doctors</a>
+        <a href="/appointment">Book Appointment</a>
+      </div>
+      <div>
+        <h4>24/7 Helplines</h4>
+        <a href="tel:+917312550108">Emergency: +91 731-255-0108</a>
+        <a href="mailto:care@careplushospital.in">care@careplushospital.in</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 CarePlus Multi-Specialty Hospital. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const msgSent = document.getElementById('msgSent');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const topic = document.getElementById('topic').value;
+
+      msgSent.innerHTML = `<strong>Message Sent!</strong> Thank you, ${name}. Our ${topic} desk will get back to you shortly.`;
+      msgSent.classList.add('show');
+      contactForm.reset();
+    });
+  </script>
+
+</body>
+</html>
