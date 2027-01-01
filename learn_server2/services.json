@@ -1,0 +1,19 @@
+{
+    "services": [
+        {
+            "id": 1,
+            "name": "Web Development",
+            "price": 5000
+        },
+        {
+            "id": 2,
+            "name": "App Development",
+            "price": 8000
+        },
+        {
+            "id": 3,
+            "name": "Backend Development",
+            "price": 6000
+        }
+    ]
+}
